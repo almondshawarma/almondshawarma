@@ -16,7 +16,7 @@ genuinely beautiful physics up close, and it's humbling how far first principles
   correlations in nuclear beta decay, searching for physics beyond the Standard Model.
 - **LSTAR**: I built the control system for the Cyclotron Institute's isobar separator,
   multipole ion optics driving a high-voltage crate over SNMP, cleaning the ion beam to
-  a mass resolving power of **M/ΔM ≥ 5000**!
+  a mass resolving power of **M/ΔM ≥ 3000**!
 
 ### 🛠️ Featured projects
 
