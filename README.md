@@ -34,11 +34,18 @@ over SNMP, with three-layer safety validation, audit logging, and both GUI and C
 frontends.
 `Python` · `puresnmp` · `NumPy` · `Tkinter`
 
+**[Helios](https://github.com/almondshawarma/homelab)**:
+A self-hosted platform that instruments my own life, whether documents, health, library, finances,
+or notes, and exposes it to AI through a privacy-tiered layer. ~25 Docker services on one machine,
+with a Model Context Protocol layer enforcing what data can and can't reach a cloud model.
+`Docker` · `Python` · `Model Context Protocol` · `Ollama` · `Grafana` · `Tailscale`
+
 ### 🧰 A few smaller things I'm tinkering with
 
+- **[Car DAQ](https://github.com/almondshawarma/car-daq)**: instrumenting my Honda Civic with ESP32 + OBD-II and an open-hardware sensor rig (GPS / IMU / CAN), eventually with Kalman-filter sensor fusion to estimate road grade. Build guide, BOM, and a time-synced trip viewer (map + telemetry + dashcam) are currently live in the repo. Also just works with [a free phone app]([url](https://phyphox.org)) + dashcam!
 - **Hall-effect magnetometer**: built from first principles, Biot–Savart, vector calculus, calibration. (Repo coming soon)
+- **[Hyperion](https://github.com/almondshawarma/hyperion)**: a fun little discovery engine for passively illuminating personal blinds spots, with an ambient feed, a "money lens" over public research funding, and a cross-domain knowledge graph.
 - **Guitar acoustic-resonance mapper**: Helmholtz resonance and the wave equation on a bounded domain, via FFT. (Repo coming soon)
-- **Car DAQ / road-grade estimator**: ESP32 + OBDII, Kalman-filter sensor fusion for a quantity the car never measures directly (Currently on hold as I get my car repaired)
 
 ### ✍️ I write things down
 
@@ -50,6 +57,7 @@ tacos to Penning traps.
 
 ![Python](https://img.shields.io/badge/Python-0A0A0F?style=flat-square&logo=python&logoColor=E88C2A)
 ![Linux](https://img.shields.io/badge/Linux-0A0A0F?style=flat-square&logo=linux&logoColor=E88C2A)
+![Docker](https://img.shields.io/badge/Docker-0A0A0F?style=flat-square&logo=docker&logoColor=E88C2A)
 ![Git](https://img.shields.io/badge/Git-0A0A0F?style=flat-square&logo=git&logoColor=E88C2A)
 ![LaTeX](https://img.shields.io/badge/LaTeX-0A0A0F?style=flat-square&logo=latex&logoColor=E88C2A)
 ![NumPy](https://img.shields.io/badge/NumPy-0A0A0F?style=flat-square&logo=numpy&logoColor=E88C2A)
