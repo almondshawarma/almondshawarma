@@ -35,16 +35,24 @@ frontends.
 `Python` · `puresnmp` · `NumPy` · `Tkinter`
 
 **[Helios](https://github.com/almondshawarma/homelab)**:
-A self-hosted platform that instruments my own life, whether documents, health, library, finances,
-or notes, and exposes it to AI through a privacy-tiered layer. ~25 Docker services on one machine,
-with a Model Context Protocol layer enforcing what data can and can't reach a cloud model.
+A self-hosted platform that organizes my own life, whether documents, health, library, finances,
+or notes, and exposes it to AI through a privacy-tiered layer. It has ~25 Docker services on one machine,
+with a Model Context Protocol layer enforcing which data can and can't reach a cloud model. It also
+runs **Hyperion**, a little toy "curiosity engine" that surfaces research, a "money lens" over public science
+funding.
 `Docker` · `Python` · `Model Context Protocol` · `Ollama` · `Grafana` · `Tailscale`
 
-### 🧰 A few smaller things I'm tinkering with
+### 🧰 Instruments I'm building
 
-- **[Car DAQ](https://github.com/almondshawarma/car-daq)**: instrumenting my Honda Civic with ESP32 + OBD-II and an open-hardware sensor rig (GPS / IMU / CAN), eventually with Kalman-filter sensor fusion to estimate road grade. Build guide, BOM, and a time-synced trip viewer (map + telemetry + dashcam) are currently live in the repo. Also just works with [a free phone app]([url](https://phyphox.org)) + dashcam!
+These are all "different" projects, but I find that I keep bumping into the same signal chain 
+(and its awesome!) of sensors, conditioning, digitization, filtering, feature extraction, and 
+then state estimation. Each of these is honestly kind of just an excuse to learn a little more 
+of that chain end-to-end, finding where theory and measurement disagree in various parts of my life.
+
+- **[Car DAQ](https://github.com/almondshawarma/car-daq)**: turning my Honda Civic into an open-hardware mobile instrument, a Raspberry Pi 5 reading classic-CAN, GPS, and an IMU, logging vehicle dynamics, road roughness, and the RF environment on every drive. A phone-based pipeline ([phyphox](https://phyphox.org) + dashcam) already logs real drives today, and there's a time-synced **trip viewer** (map + telemetry + dashcam video). A build guide, and BOM, are in the repo, so hopefully anyone can recreate it!
+- **[Ionosphere DAQ](https://github.com/almondshawarma/ionosphere-daq)**: (meant to be) a citizen-science ionospheric sensor node, receive a satellite beacon with a single antenna and an RTL-SDR, and pull two real numbers out of one pass: a **Doppler-curve fit** (observed drift vs. TLE prediction) and an **amplitude-fading period**. In all honestly, this is pretty preliminary- one antenna only gives you amplitude and frequency, so it can't really hand you a TEC number just yet. Phase II (a coherent dual-channel receiver) is where a real Faraday-rotation TEC measurement becomes possible. Runs on **[radio](https://github.com/almondshawarma/radio)**, a reproducible headless SDR host for a Raspberry Pi.
+- **[Hestia](https://github.com/almondshawarma/hestia)**: home automation spoken for by **EPICS**, the same control system that runs particle accelerators, light sources, and ITER. Every light, sensor, and blind in my apartment will eventually become a process variable by the time I'mdone, so I get to learn the real accelerator/fusion control stack (PV naming, Channel Access, Phoebus, the archiver) by operating one at apartment scale (and teaching my roommates some cool stuff along the way!).
 - **Hall-effect magnetometer**: built from first principles, Biot–Savart, vector calculus, calibration. (Repo coming soon)
-- **[Hyperion](https://github.com/almondshawarma/hyperion)**: a fun little discovery engine for passively illuminating personal blinds spots, with an ambient feed, a "money lens" over public research funding, and a cross-domain knowledge graph.
 - **Guitar acoustic-resonance mapper**: Helmholtz resonance and the wave equation on a bounded domain, via FFT. (Repo coming soon)
 
 ### ✍️ I write things down
