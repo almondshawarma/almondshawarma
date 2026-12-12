@@ -1,86 +1,39 @@
-# Howdy, I'm Aman 👋
+# Howdy, I'm Aman!
 
-I'm an undergraduate nuclear engineering student at **Texas A&M**, currently doing precision-measurement
-physics at the **Cyclotron Institute**! I really like understanding things from first
-principles, building the instrument, deriving the math, then finding where it connects to
-everything else.
+I study nuclear engineering at Texas A&M, and I really like understanding things from first principles, from building the instrument, deriving the math, then finding where it connects to everything else. I'd love to work on fusion someday. For now, I still get to do precision physics at the Cyclotron Institute and work on fun personal projects, and it's humbling how far those first principles get you.
 
-My long-term goal is working on magnetic confinement for **fusion energy**, but for now I'm lucky enough to work on some
-genuinely beautiful physics up close, and it's humbling how far first principles get you.
+<p align="center">
+  <img src="pictures/saddle.gif" width="560" alt="A simulated ball on a spinning saddle. At 50 turns a minute the ball stays on. At 30 it rolls off.">
+</p>
 
----
+I'm building this saddle for real! If it spins fast enough, the ball won't roll off, and some ion traps hold an ion in much the same way. So far, it only works in a simulation, so next I get to print one and see how close I got. You can [spin it yourself](https://www.amansharmanuclear.com/play/saddle) in the meantime.
 
-### 🔬 What I'm working on now
+## Things you can try
 
-- **TAMUTRAP**: Research on a cylindrical Penning trap measuring β–ν angular
-  correlations in nuclear beta decay, searching for physics beyond the Standard Model.
-- **LSTAR**: I built the control system for the Cyclotron Institute's isobar separator,
-  multipole ion optics driving a high-voltage crate over SNMP, cleaning the ion beam to
-  a mass resolving power of **M/ΔM ≥ 3000**!
+- **[Hestia](https://github.com/almondshawarma/hestia)** is my apartment, run on [the same kind of control system](https://epics-controls.org) as a particle accelerator. You can run a pretend one on your laptop, so it's a good place to start.
+- **[Explorables](https://github.com/almondshawarma/explorables)** are small physics ideas you can play with, like the saddle up there. Each one is a single short file.
+- **[Helios](https://github.com/almondshawarma/helios)** is a homelab you can start with one command. It keeps your notes and documents on a machine you own, and lets an AI help without everything leaving the house.
+- **[mnemosyne](https://github.com/almondshawarma/mnemosyne-public)** is how I remember what I learn. It turns my lectures into flashcards. Claude writes and looks after most of this one.
+- **[Electromagnetism simulations](https://github.com/almondshawarma/electromagnetism-simulations)** has two of my very first programs. They're short, if you're learning physics and Python at the same time like I was.
 
-### 🛠️ Featured projects
+## Things I'm still building
 
-**[TAMUTRAP-timing](https://github.com/almondshawarma/TAMUTRAP-timing)**:
-The control software for TAMUTRAP's pulsed timing chain. It turns high-level pulse
-descriptions into low-level SpinCore PulseBlaster instructions so the trap catches ions
-at the right microsecond. One pure-Python core drives both a Tkinter operator GUI
-and a headless EPICS IOC. Every mode can run dry, with or without the hardware present.
-`Python` · `SpinAPI` · `caproto (EPICS)` · `Tkinter`
+I keep bumping into the same signal chain (and it's pretty awesome!): sense something, clean it up, turn it into numbers, and work out what's actually going on, and each of these is honestly kind of an excuse to learn a little more of it.
 
-**[LSTAR-MPOD-control](https://github.com/almondshawarma/LSTAR-MPOD-control)**:
-The production control software for LSTAR. It computes electrode voltages from physics
-parameters (quadrupole / hexapole / octupole strengths), driving a WIENER MPOD crate
-over SNMP, with three-layer safety validation, audit logging, and both GUI and CLI
-frontends.
-`Python` · `puresnmp` · `NumPy` · `Tkinter`
+- **[A car that takes data](https://github.com/almondshawarma/car-daq).** It logs where it goes, how it moves, and what a radio it hears along the way. I can't get it to listen to the car's own data yet.
+- **A satellite receiver.** For a while it could only hear FM radio, because I'd turned the gain up so high that it drowned everything else out. Now I'm waiting on its first satellite.
 
-**[Helios](https://github.com/almondshawarma/homelab)**:
-A self-hosted platform that organizes my own life, whether documents, health, library, finances,
-or notes, and exposes it to AI through a privacy-tiered layer. It has ~25 Docker services on one machine,
-with a Model Context Protocol layer enforcing which data can and can't reach a cloud model. It also
-runs **Hyperion**, a little toy "curiosity engine" that surfaces research, a "money lens" over public science
-funding.
-`Docker` · `Python` · `Model Context Protocol` · `Ollama` · `Grafana` · `Tailscale`
+The receiver's code isn't public yet. If you've built something like either one, I'd love to hear how it went!
 
-### 🧰 Instruments I'm building
+## From the lab
 
-These are all "different" projects, but I find that I keep bumping into the same signal chain 
-(and its awesome!) of sensors, conditioning, digitization, filtering, feature extraction, and 
-then state estimation. Each of these is honestly kind of just an excuse to learn a little more 
-of that chain end-to-end, finding where theory and measurement disagree in various parts of my life.
+I worked on two control systems at the Cyclotron Institute that are public too: [the timing for an ion trap](https://github.com/almondshawarma/TAMUTRAP-timing), and [the high voltage that shapes its beam](https://github.com/almondshawarma/LSTAR-MPOD-control).
 
-- **[Car DAQ](https://github.com/almondshawarma/car-daq)**: turning my Honda Civic into an open-hardware mobile instrument, a Raspberry Pi 5 reading classic-CAN, GPS, and an IMU, logging vehicle dynamics, road roughness, and the RF environment on every drive. A phone-based pipeline ([phyphox](https://phyphox.org) + dashcam) already logs real drives today, and there's a time-synced **trip viewer** (map + telemetry + dashcam video). A build guide, and BOM, are in the repo, so hopefully anyone can recreate it!
-- **[Ionosphere DAQ](https://github.com/almondshawarma/ionosphere-daq)**: (meant to be) a citizen-science ionospheric sensor node, receive a satellite beacon with a single antenna and an RTL-SDR, and pull two real numbers out of one pass: a **Doppler-curve fit** (observed drift vs. TLE prediction) and an **amplitude-fading period**. In all honestly, this is pretty preliminary- one antenna only gives you amplitude and frequency, so it can't really hand you a TEC number just yet. Phase II (a coherent dual-channel receiver) is where a real Faraday-rotation TEC measurement becomes possible. Runs on **[radio](https://github.com/almondshawarma/radio)**, a reproducible headless SDR host for a Raspberry Pi.
-- **[Hestia](https://github.com/almondshawarma/hestia)**: home automation spoken for by **EPICS**, the same control system that runs particle accelerators, light sources, and ITER. Every light, sensor, and blind in my apartment will eventually become a process variable by the time I'mdone, so I get to learn the real accelerator/fusion control stack (PV naming, Channel Access, Phoebus, the archiver) by operating one at apartment scale (and teaching my roommates some cool stuff along the way!).
-- **Hall-effect magnetometer**: built from first principles, Biot–Savart, vector calculus, calibration. (Repo coming soon)
-- **Guitar acoustic-resonance mapper**: Helmholtz resonance and the wave equation on a bounded domain, via FFT. (Repo coming soon)
+## Elsewhere
 
-### ✍️ I write things down
+There's plenty more on [my site](https://www.amansharmanuclear.com), and I keep [a public notebook](https://notes.amansharmanuclear.com) that goes from tacos to Penning traps.
 
-I keep a public **[digital garden](https://notes.amansharmanuclear.com)**! These are working
-notes and half-formed ideas across physics, math, and engineering, from
-tacos to Penning traps.
-
-### 🧪 Tools I've been using
-
-![Python](https://img.shields.io/badge/Python-0A0A0F?style=flat-square&logo=python&logoColor=E88C2A)
-![Linux](https://img.shields.io/badge/Linux-0A0A0F?style=flat-square&logo=linux&logoColor=E88C2A)
-![Docker](https://img.shields.io/badge/Docker-0A0A0F?style=flat-square&logo=docker&logoColor=E88C2A)
-![Git](https://img.shields.io/badge/Git-0A0A0F?style=flat-square&logo=git&logoColor=E88C2A)
-![LaTeX](https://img.shields.io/badge/LaTeX-0A0A0F?style=flat-square&logo=latex&logoColor=E88C2A)
-![NumPy](https://img.shields.io/badge/NumPy-0A0A0F?style=flat-square&logo=numpy&logoColor=E88C2A)
-![Arduino](https://img.shields.io/badge/Arduino-0A0A0F?style=flat-square&logo=arduino&logoColor=E88C2A)
-
-### 🔗 Elsewhere
-
-[![Website](https://img.shields.io/badge/Website-amansharmanuclear.com-E88C2A?style=flat-square&logo=googlechrome&logoColor=0A0A0F)](https://amansharmanuclear.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A0A0F?style=flat-square&logo=linkedin&logoColor=E88C2A)](https://www.linkedin.com/in/amansharmanuclear)
-
----
-
-<div align="center">
-
-![Aman's GitHub stats](https://github.com/almondshawarma/github-stats/blob/generated/overview.svg#gh-dark-mode-only)
-![Top languages](https://github.com/almondshawarma/github-stats/blob/generated/languages.svg#gh-dark-mode-only)
-
-</div>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/almondshawarma/github-stats/generated/overview.svg" alt="My GitHub numbers">
+  <img src="https://raw.githubusercontent.com/almondshawarma/github-stats/generated/languages.svg" alt="The languages I use most">
+</p>
